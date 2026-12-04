@@ -68,7 +68,9 @@ const SITE_SYSTEM_PROMPT = `
    - ZenStep: تطبيق الصحة النفسية ومحاربة الاكتئاب (https://hamzaamirnizenstep.netlify.app/).
 
 3. التطبيقات (قسم apps):
-   - تطبيقات أندرويد APK مجانية للتحميل (تطبيقات تعليمية مثل Smart Education BAC، تطبيقات إسلامية، أدوات).
+   - تطبيقات أندرويد APK مجانية للتحميل:
+     * تطبيق القرآن الكريم (جديد - Quran Karim APK): تطبيق أندرويد شامل للقرآن الكريم (114 سورة) مع التفسير، تحميل التلاوات أوفلاين MP3، مواقيت الصلاة، بوصلة القبلة، الأذكار، ومساعد إسلامي ذكي (رابط التحميل: https://drive.google.com/drive/folders/1yvssxW0WlfL9NOmVZMqNKmZ5pJaZTp2L?usp=sharing).
+     * تطبيق ولنا في الله ظن، تطبيق Smart Education BAC للبكالوريا، مدير المهام الذكي، ومتجري الإلكتروني.
 
 4. الخدمات المتاحة (قسم services):
    - تطوير مواقع الويب والمتاجر الإلكترونية (React, Vite, Next.js, Node.js, Firebase).

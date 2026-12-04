@@ -1139,6 +1139,16 @@ export const appsPage = {
       description: 'نعمل حالياً على تطوير المزيد من التطبيقات المفيدة. تابعنا لتكون أول من يعرف.'
     },
     items: {
+      a0: {
+        name: 'تطبيق القرآن الكريم – Quran Karim',
+        desc: 'تطبيق إسلامي شامل للقرآن الكريم (114 سورة) مع التفسير، الاستماع وتحميل التلاوات أوفلاين، مواقيت الصلاة، اتجاه القبلة، الأذكار، ومساعد إسلامي ذكي.',
+        features: [
+          'مصحف كامل مع التفسير الميسر وخطط الختمة',
+          'استماع وتحميل التلاوات MP3 أوفلاين',
+          'مواقيت الصلاة، بوصلة القبلة والأذكار',
+          'مساعد إسلامي ذكي ووضع ليلي مريح'
+        ]
+      },
       a1: {
         name: 'تطبيق ولنا في الله ظن',
         desc: 'تطبيق إسلامي شامل يحتوي على أدعية وأذكار ومحتوى ديني مفيد لتعزيز الروحانية',
@@ -1183,6 +1193,16 @@ export const appsPage = {
       description: 'Nous travaillons sur de nouveaux outils.'
     },
     items: {
+      a0: {
+        name: 'Saint Coran – Quran Karim',
+        desc: 'Application islamique complète : Saint Coran (114 sourates) avec Tafsir, récitations MP3 hors-ligne, horaires de prière, Qibla, Adhkar et assistant IA islamique.',
+        features: [
+          'Coran complet avec Tafsir et suivi de Khatma',
+          'Écoute et téléchargement MP3 hors-ligne',
+          'Horaires de prière, boussole Qibla et Adhkar',
+          'Assistant IA islamique & mode sombre'
+        ]
+      },
       a1: {
         name: 'Walana Filahi Dann',
         desc: 'App islamique avec douas, adhkar et contenu spirituel.',
@@ -1227,6 +1247,16 @@ export const appsPage = {
       description: 'We are working on many new useful apps.'
     },
     items: {
+      a0: {
+        name: 'Quran Karim App',
+        desc: 'Comprehensive Islamic Android app featuring the full Holy Quran (114 surahs) with Tafsir, offline MP3 recitations, prayer times, Qibla compass, Adhkar, and an Islamic AI assistant.',
+        features: [
+          'Full Quran with Tafsir & Khatma planner',
+          'Listen & download MP3 recitations offline',
+          'Accurate prayer times, Qibla & Adhkar',
+          'Smart Islamic AI assistant & dark mode'
+        ]
+      },
       a1: {
         name: 'Walana Filahi Dann',
         desc: 'Islamic app with supplications, adhkar, and spiritual content.',
@@ -1247,6 +1277,12 @@ export const appsPage = {
         desc: 'Full e-commerce app to manage and sell products online.',
         features: ['Product management', 'Secure payment', 'Order tracking', 'Sales reports']
       }
+    },
+    categories: {
+      islamic: 'Islamic',
+      educational: 'Educational',
+      productivity: 'Productivity',
+      commerce: 'Commerce'
     }
   }
 };

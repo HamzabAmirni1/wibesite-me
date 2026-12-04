@@ -29,6 +29,17 @@ const itemVariants = {
 
 const apps = [
   {
+    id: 0,
+    key: 'a0',
+    icon: '📖',
+    downloads: 'New',
+    rating: 4.9,
+    image: 'https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80',
+    downloadUrl: 'https://drive.google.com/drive/folders/1yvssxW0WlfL9NOmVZMqNKmZ5pJaZTp2L?usp=sharing',
+    color: 'from-emerald-600 to-teal-700',
+    catKey: 'islamic'
+  },
+  {
     id: 1,
     key: 'a1',
     icon: '🤲',
@@ -202,7 +213,7 @@ const Apps: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 text-center dark:from-blue-900/30 dark:to-blue-800/20">
             <Smartphone className="w-10 h-10 text-blue-600 mx-auto mb-3" />
-            <h3 className="text-3xl font-bold text-blue-700 dark:text-blue-400">4+</h3>
+            <h3 className="text-3xl font-bold text-blue-700 dark:text-blue-400">5+</h3>
             <p className="text-blue-600 font-medium dark:text-blue-300">{t('appsPage.stats.available', language)}</p>
           </div>
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 text-center dark:from-green-900/30 dark:to-green-800/20">
@@ -281,6 +292,8 @@ const Apps: React.FC = () => {
                 {/* Download Button */}
                 <a
                   href={app.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`w-full py-3 rounded-xl bg-gradient-to-r ${app.color} text-white font-semibold text-center hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2`}
                 >
                   <Download className="w-5 h-5" />
