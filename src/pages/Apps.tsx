@@ -35,7 +35,7 @@ const apps = [
     downloads: 'New',
     rating: 4.9,
     image: 'https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80',
-    downloadUrl: 'https://drive.google.com/drive/folders/1yvssxW0WlfL9NOmVZMqNKmZ5pJaZTp2L?usp=sharing',
+    downloadUrl: 'https://qurankarimapp.netlify.app/QuranKarim.apk',
     color: 'from-emerald-600 to-teal-700',
     catKey: 'islamic'
   },
