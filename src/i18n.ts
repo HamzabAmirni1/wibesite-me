@@ -1139,6 +1139,16 @@ export const appsPage = {
       description: 'نعمل حالياً على تطوير المزيد من التطبيقات المفيدة. تابعنا لتكون أول من يعرف.'
     },
     items: {
+      aZen: {
+        name: 'ZenStep – الصحة النفسية',
+        desc: 'تطبيق أندرويد يومي للصحة النفسية وتطوير الذات، يساعدك على محاربة التوتر والاكتئاب وبناء عادات صحية من خلال تمارين وألعاب تفاعلية.',
+        features: [
+          'تمارين يومية للصحة النفسية وتهدئة التوتر',
+          'بناء عادات إيجابية وتتبع التقدم الشخصي',
+          'ألعاب وأنشطة تفاعلية لتحسين المزاج',
+          'تطبيق أندرويد خفيف وسريع (APK)'
+        ]
+      },
       a0: {
         name: 'تطبيق القرآن الكريم – Quran Karim',
         desc: 'تطبيق إسلامي شامل للقرآن الكريم (114 سورة) مع التفسير، الاستماع وتحميل التلاوات أوفلاين، مواقيت الصلاة، اتجاه القبلة، الأذكار، ومساعد إسلامي ذكي.',
@@ -1172,6 +1182,7 @@ export const appsPage = {
     },
     categories: {
       islamic: 'إسلامي',
+      wellness: 'الصحة النفسية',
       educational: 'تعليمي',
       productivity: 'إنتاجية',
       commerce: 'تجارة'
@@ -1193,6 +1204,16 @@ export const appsPage = {
       description: 'Nous travaillons sur de nouveaux outils.'
     },
     items: {
+      aZen: {
+        name: 'ZenStep – Bien-être Mental',
+        desc: 'Votre compagnon quotidien Android de bien-être mental et de développement personnel. Combattez le stress, adoptez des habitudes saines et progressez grâce à des exercices interactifs.',
+        features: [
+          'Exercices quotidiens pour le bien-être mental',
+          'Suivi des habitudes saines et de la progression',
+          'Mini-jeux et activités interactives apaisantes',
+          'Application Android légère et rapide (APK)'
+        ]
+      },
       a0: {
         name: 'Saint Coran – Quran Karim',
         desc: 'Application islamique complète : Saint Coran (114 sourates) avec Tafsir, récitations MP3 hors-ligne, horaires de prière, Qibla, Adhkar et assistant IA islamique.',
@@ -1226,6 +1247,7 @@ export const appsPage = {
     },
     categories: {
       islamic: 'Islamique',
+      wellness: 'Bien-être',
       educational: 'Éducatif',
       productivity: 'Productivité',
       commerce: 'Commerce'
@@ -1247,6 +1269,16 @@ export const appsPage = {
       description: 'We are working on many new useful apps.'
     },
     items: {
+      aZen: {
+        name: 'ZenStep – Mental Wellness',
+        desc: 'Your daily Android mental wellness companion. Combat stress and depression, build healthy habits, and grow through interactive exercises and mini-games.',
+        features: [
+          'Daily mental wellness & mindfulness exercises',
+          'Healthy habit building & progress tracking',
+          'Interactive mini-games to boost your mood',
+          'Fast, lightweight Android APK'
+        ]
+      },
       a0: {
         name: 'Quran Karim App',
         desc: 'Comprehensive Islamic Android app featuring the full Holy Quran (114 surahs) with Tafsir, offline MP3 recitations, prayer times, Qibla compass, Adhkar, and an Islamic AI assistant.',
@@ -1280,6 +1312,7 @@ export const appsPage = {
     },
     categories: {
       islamic: 'Islamic',
+      wellness: 'Wellness',
       educational: 'Educational',
       productivity: 'Productivity',
       commerce: 'Commerce'

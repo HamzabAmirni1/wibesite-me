@@ -107,14 +107,14 @@ const sectionMeta: Record<string, { title: Record<string, string>; description: 
   },
   apps: {
     title: {
-      en: 'Free Android Apps | Hamza Amirni - Quran Karim APK & Smart Education BAC',
-      ar: 'تطبيقاتي | حمزة اعمرني - تطبيق القرآن الكريم APK و Smart Education BAC',
-      fr: 'Applications Android | Hamza Amirni - Coran Karim APK & Smart Education BAC',
+      en: 'Free Android Apps | Hamza Amirni - ZenStep, Quran Karim APK & More',
+      ar: 'تطبيقاتي | حمزة اعمرني - ZenStep وتطبيق القرآن الكريم APK والمزيد',
+      fr: 'Applications Android | Hamza Amirni - ZenStep, Coran Karim APK & Plus',
     },
     description: {
-      en: 'Download free Android APKs created by Hamza Amirni including Quran Karim App (offline MP3, prayer times, Qibla, AI assistant) and Smart Education BAC.',
-      ar: 'حمّل تطبيقات أندرويد مجانية من تطوير حمزة اعمرني بما في ذلك تطبيق القرآن الكريم APK (تلاوات أوفلاين، مواقيت الصلاة، قبلة، مساعد ذكي) وتطبيق البكالوريا.',
-      fr: 'Téléchargez les applications Android gratuites de Hamza Amirni : Saint Coran APK (audio hors-ligne, prières, Qibla) et Smart Education BAC.',
+      en: 'Download free Android APKs created by Hamza Amirni including ZenStep Mental Wellness, Quran Karim App (offline MP3, prayer times, Qibla, AI assistant), and Smart Education BAC.',
+      ar: 'حمّل تطبيقات أندرويد مجانية من تطوير حمزة اعمرني بما في ذلك تطبيق ZenStep للصحة النفسية وتطبيق القرآن الكريم APK وتطبيق البكالوريا.',
+      fr: 'Téléchargez les applications Android gratuites de Hamza Amirni : ZenStep (bien-être mental), Saint Coran APK et Smart Education BAC.',
     },
   },
   about: {
