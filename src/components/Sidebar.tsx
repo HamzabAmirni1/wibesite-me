@@ -108,11 +108,16 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection, isOp
             </span>
           </motion.button>
 
-          {navLinks.map((link, index) => (
+          {navLinks.map((link, index) => {
+            const href = link.id === 'home' ? '/' : `/${link.id === 'gaza' ? 'articles' : link.id === 'chat' ? 'contact' : link.id}`;
+            return (
             <motion.a
               key={link.id}
-              href={`#${link.id}`}
-              onClick={() => setActiveSection(link.id)}
+              href={href}
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveSection(link.id);
+              }}
               className={cn(
                 "flex items-center gap-4 p-3 rounded-lg font-semibold text-base transition-all duration-200 flex-shrink-0",
                 activeSection === link.id
@@ -126,7 +131,8 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection, isOp
               <link.icon className="w-5 h-5" />
               {t(`navLabels.${link.id}`, language) || link.title}
             </motion.a>
-          ))}
+            );
+          })}
         </nav>
 
         {/* Footer Links & Socials */}
@@ -151,32 +157,36 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection, isOp
 
           <div className="text-xs text-white/60 space-y-2">
             <div className="flex flex-wrap gap-3 justify-center">
-              <button
-                onClick={() => setActiveSection('privacy')}
+              <a
+                href="/privacy"
+                onClick={(e) => { e.preventDefault(); setActiveSection('privacy'); }}
                 className="hover:text-white transition-colors"
               >
                 {t('navLabels.privacy', language) || 'سياسة الخصوصية'}
-              </button>
-              <button
-                onClick={() => setActiveSection('terms')}
+              </a>
+              <a
+                href="/terms"
+                onClick={(e) => { e.preventDefault(); setActiveSection('terms'); }}
                 className="hover:text-white transition-colors"
               >
                 {t('navLabels.terms', language) || 'شروط الاستخدام'}
-              </button>
+              </a>
             </div>
             <div className="flex flex-wrap gap-3 justify-center">
-              <button
-                onClick={() => setActiveSection('contact')}
+              <a
+                href="/contact"
+                onClick={(e) => { e.preventDefault(); setActiveSection('contact'); }}
                 className="hover:text-white transition-colors"
               >
                 {t('navLabels.contact', language)}
-              </button>
-              <button
-                onClick={() => setActiveSection('disclaimer')}
+              </a>
+              <a
+                href="/disclaimer"
+                onClick={(e) => { e.preventDefault(); setActiveSection('disclaimer'); }}
                 className="hover:text-white transition-colors"
               >
                 {t('navLabels.disclaimer', language)}
-              </button>
+              </a>
             </div>
           </div>
         </div>

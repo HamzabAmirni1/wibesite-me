@@ -1,37 +1,49 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "حمزة اعمرني",
-  "url": "https://hamzaamirni.netlify.app",
-  "image": "https://hamzaamirni.netlify.app/hamza-logo.svg",
-  "description": "مطور ويب ومبرمج متخصص وصانع محتوى تقني",
-  "jobTitle": "Web Developer & Content Creator",
+  "name": "Hamza Amirni",
+  "alternateName": "حمزة اعمرني",
+  "url": "https://hamzaamirni.netlify.app/",
+  "image": "https://hamzaamirni.netlify.app/og-image.jpg",
+  "description": "Full-Stack Developer, Automation Expert & Tech Content Creator from Morocco.",
+  "jobTitle": "Full-Stack Developer & Tech Content Creator",
+  "email": "mailto:hamzaamirni451@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "MA"
+  },
   "worksFor": {
     "@type": "Organization",
     "name": "Hamza Amirni"
   },
   "sameAs": [
-    "https://www.facebook.com/6kqzuj3y4e",
-    "https://www.instagram.com/hamza_amirni_01",
+    "https://github.com/HamzabAmirni1",
+    "https://www.linkedin.com/in/hamza-a-05b639281/",
     "https://www.youtube.com/@Hamzaamirni01",
-    "https://t.me/hamzaamirni",
-    "https://github.com/HamzabAmirni1"
+    "https://instagram.com/hamza_amirni_01",
+    "https://x.com/Hamza_Amirni",
+    "https://www.tiktok.com/@hamzaamirni",
+    "https://www.facebook.com/6kqzuj3y4e",
+    "https://t.me/hamzaamirni"
   ],
   "knowsAbout": [
     "Web Development",
+    "React",
+    "TypeScript",
+    "Next.js",
     "JavaScript",
     "Python",
     "PHP",
-    "React",
+    "Android App Development",
+    "AI & WhatsApp Bots",
     "UI/UX Design",
     "برمجة الويب",
-    "البرمجة",
     "تطوير التطبيقات"
   ],
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "Customer Service",
-    "email": "hamzaamirni@example.com",
-    "url": "https://hamzaamirni.netlify.app/#chat"
+    "email": "hamzaamirni451@gmail.com",
+    "url": "https://hamzaamirni.netlify.app/contact"
   }
 }

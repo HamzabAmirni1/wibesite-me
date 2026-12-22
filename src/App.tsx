@@ -51,16 +51,224 @@ const sectionComponents: { [key: string]: React.LazyExoticComponent<React.FC<{}>
   disclaimer: Disclaimer,
 };
 
+const BASE_URL = 'https://hamzaamirni.netlify.app';
+
+const sectionToPath = (section: string): string => {
+  if (!section || section === 'home') return '/';
+  if (section === 'gaza') return '/articles';
+  if (section === 'chat') return '/contact';
+  return `/${section}`;
+};
+
+const pathToSection = (pathname: string): string | null => {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!clean) return 'home';
+  if (clean === 'articles') return 'gaza';
+  if (sectionComponents[clean]) return clean;
+  return null;
+};
+
+const sectionMeta: Record<string, { title: Record<string, string>; description: Record<string, string> }> = {
+  home: {
+    title: {
+      en: 'Hamza Amirni | Full-Stack Developer, Apps & Tech Blog',
+      ar: 'حمزة اعمرني | مطور ويب وتطبيقات وصانع محتوى تقني',
+      fr: 'Hamza Amirni | Développeur Full-Stack, Apps & Blog Tech',
+    },
+    description: {
+      en: 'Hamza Amirni (حمزة اعمرني) - Full-Stack Developer & React Expert in Morocco. Web Development, Mobile Android Apps (Quran Karim APK), AI & WhatsApp Bots, and Technical Blog.',
+      ar: 'موقع حمزة اعمرني - مطور برمجيات Full-Stack من المغرب. مشاريع ويب حية، تطبيقات أندرويد مجانية (تطبيق القرآن الكريم)، بوتات ذكاء اصطناعي وواتساب، ومقالات تقنية.',
+      fr: 'Hamza Amirni - Développeur Full-Stack au Maroc. Projets web, applications Android gratuites (Saint Coran APK), bots IA & WhatsApp, et tutoriels de programmation.',
+    },
+  },
+  services: {
+    title: {
+      en: 'Services | Hamza Amirni - Web, Mobile & AI Bot Development',
+      ar: 'خدماتنا | حمزة اعمرني - تطوير المواقع والتطبيقات والبوتات',
+      fr: 'Services | Hamza Amirni - Développement Web, Mobile & Bots IA',
+    },
+    description: {
+      en: 'Professional web development, e-commerce stores, Android apps, UI/UX design, and custom WhatsApp/Telegram bots by Hamza Amirni.',
+      ar: 'خدمات احترافية في تطوير المواقع والمتاجر الإلكترونية، تطبيقات الهواتف، تصميم UI/UX وبرمجة البوتات الذكية.',
+      fr: 'Services professionnels de développement web, boutiques e-commerce, applications mobiles et bots WhatsApp/Telegram sur mesure.',
+    },
+  },
+  projects: {
+    title: {
+      en: 'Projects | Hamza Amirni - Fatifloral, Brasti, Workout.cool & More',
+      ar: 'مشاريعي | حمزة اعمرني - Fatifloral، Brasti، Workout.cool والمزيد',
+      fr: 'Projets | Hamza Amirni - Fatifloral, Brasti, Workout.cool & Plus',
+    },
+    description: {
+      en: 'Explore live web projects built by Hamza Amirni including Fatifloral, Workout.cool, Brasti, Hsabi, Hamza Converter, CV Editor, and ZenStep.',
+      ar: 'تصفح المشاريع الحية من تطوير حمزة اعمرني مثل متجر Fatifloral، تطبيق Workout.cool، منصة Brasti، حسابي، محول الملفات ومحرر السيرة الذاتية.',
+      fr: 'Découvrez les projets en ligne créés par Hamza Amirni : Fatifloral, Workout.cool, Brasti, Hsabi, Convertisseur Hamza et ZenStep.',
+    },
+  },
+  apps: {
+    title: {
+      en: 'Free Android Apps | Hamza Amirni - Quran Karim APK & Smart Education BAC',
+      ar: 'تطبيقاتي | حمزة اعمرني - تطبيق القرآن الكريم APK و Smart Education BAC',
+      fr: 'Applications Android | Hamza Amirni - Coran Karim APK & Smart Education BAC',
+    },
+    description: {
+      en: 'Download free Android APKs created by Hamza Amirni including Quran Karim App (offline MP3, prayer times, Qibla, AI assistant) and Smart Education BAC.',
+      ar: 'حمّل تطبيقات أندرويد مجانية من تطوير حمزة اعمرني بما في ذلك تطبيق القرآن الكريم APK (تلاوات أوفلاين، مواقيت الصلاة، قبلة، مساعد ذكي) وتطبيق البكالوريا.',
+      fr: 'Téléchargez les applications Android gratuites de Hamza Amirni : Saint Coran APK (audio hors-ligne, prières, Qibla) et Smart Education BAC.',
+    },
+  },
+  about: {
+    title: {
+      en: 'About Hamza Amirni | Full-Stack Developer from Morocco',
+      ar: 'من أنا | حمزة اعمرني - مطور برمجيات من المغرب',
+      fr: 'À Propos | Hamza Amirni - Développeur Full-Stack au Maroc',
+    },
+    description: {
+      en: 'Learn more about Hamza Amirni, a Moroccan Full-Stack Developer, automation expert, and tech content creator.',
+      ar: 'تعرف على حمزة اعمرني، مطور برمجيات ويب وتطبيقات وصانع محتوى تقني وتعليمي من المغرب.',
+      fr: 'Découvrez le parcours de Hamza Amirni, développeur Full-Stack, expert en automatisation et créateur de contenu tech au Maroc.',
+    },
+  },
+  gaza: {
+    title: {
+      en: 'Tech Articles & Guides | Hamza Amirni',
+      ar: 'المقالات التقنية | حمزة اعمرني',
+      fr: 'Articles & Guides Tech | Hamza Amirni',
+    },
+    description: {
+      en: 'Read technical articles and guides on AI, web development, programming languages, mobile apps, and cybersecurity.',
+      ar: 'مقالات تقنية وتعليمية حول الذكاء الاصطناعي، تطوير الويب، لغات البرمجة، وأمن المعلومات.',
+      fr: 'Lisez des articles et guides techniques sur l’IA, le développement web, la programmation et la cybersécurité.',
+    },
+  },
+  videos: {
+    title: {
+      en: 'Videos & Tutorials | Hamza Amirni',
+      ar: 'الفيديوهات والشروحات | حمزة اعمرني',
+      fr: 'Vidéos & Tutoriels | Hamza Amirni',
+    },
+    description: {
+      en: 'Watch programming tutorials, tech tips, and project walkthroughs by Hamza Amirni.',
+      ar: 'شاهد شروحات البرمجة ونصائح تقنية واستعراض المشاريع من تقديم حمزة اعمرني.',
+      fr: 'Regardez les tutoriels de programmation, astuces tech et démonstrations de projets de Hamza Amirni.',
+    },
+  },
+  programming: {
+    title: {
+      en: 'Learn Programming | Hamza Amirni',
+      ar: 'تعلم البرمجة | حمزة اعمرني',
+      fr: 'Apprendre la Programmation | Hamza Amirni',
+    },
+    description: {
+      en: 'Resources and guides for learning HTML, CSS, JavaScript, React, TypeScript, and Python.',
+      ar: 'مصادر ودروس لتعلم HTML وCSS وJavaScript وReact وPython من الصفر.',
+      fr: 'Ressources et cours pour apprendre HTML, CSS, JavaScript, React, TypeScript et Python.',
+    },
+  },
+  bots: {
+    title: {
+      en: 'Smart AI & WhatsApp Bots | Hamza Amirni',
+      ar: 'البوتات الذكية | حمزة اعمرني',
+      fr: 'Bots Intelligents IA & WhatsApp | Hamza Amirni',
+    },
+    description: {
+      en: 'Discover intelligent WhatsApp, Telegram, and automation bots built by Hamza Amirni.',
+      ar: 'اكتشف بوتات واتساب وتيليجرام والذكاء الاصطناعي وأتمتة المهام من تطوير حمزة اعمرني.',
+      fr: 'Découvrez les bots intelligents WhatsApp, Telegram et d’automatisation développés par Hamza Amirni.',
+    },
+  },
+  tools: {
+    title: {
+      en: 'Useful Developer Tools | Hamza Amirni',
+      ar: 'أدوات مفيدة | حمزة اعمرني',
+      fr: 'Outils Utiles | Hamza Amirni',
+    },
+    description: {
+      en: 'Curated online tools for developers, students, designers, and productivity.',
+      ar: 'مجموعة مختارة من الأدوات المفيدة للمبرمجين والطلبة والإنتاجية اليومية.',
+      fr: 'Sélection d’outils en ligne utiles pour les développeurs, étudiants et créateurs.',
+    },
+  },
+  contact: {
+    title: {
+      en: 'Contact | Hamza Amirni',
+      ar: 'تواصل معي | حمزة اعمرني',
+      fr: 'Contact | Hamza Amirni',
+    },
+    description: {
+      en: 'Get in touch with Hamza Amirni via WhatsApp, email, or social media for web, mobile, and bot development projects.',
+      ar: 'تواصل مباشرة مع حمزة اعمرني عبر واتساب أو البريد الإلكتروني أو مواقع التواصل الاجتماعي.',
+      fr: 'Contactez Hamza Amirni via WhatsApp, e-mail ou les réseaux sociaux pour vos projets web, mobiles et bots.',
+    },
+  },
+  chat: {
+    title: {
+      en: 'Contact | Hamza Amirni',
+      ar: 'تواصل معي | حمزة اعمرني',
+      fr: 'Contact | Hamza Amirni',
+    },
+    description: {
+      en: 'Get in touch with Hamza Amirni via WhatsApp, email, or social media.',
+      ar: 'تواصل مباشرة مع حمزة اعمرني عبر واتساب أو البريد الإلكتروني.',
+      fr: 'Contactez Hamza Amirni via WhatsApp ou e-mail.',
+    },
+  },
+  privacy: {
+    title: {
+      en: 'Privacy Policy | Hamza Amirni',
+      ar: 'سياسة الخصوصية | حمزة اعمرني',
+      fr: 'Politique de Confidentialité | Hamza Amirni',
+    },
+    description: {
+      en: 'Privacy policy for hamzaamirni.netlify.app.',
+      ar: 'سياسة الخصوصية لموقع حمزة اعمرني.',
+      fr: 'Politique de confidentialité de hamzaamirni.netlify.app.',
+    },
+  },
+  terms: {
+    title: {
+      en: 'Terms of Use | Hamza Amirni',
+      ar: 'شروط الاستخدام | حمزة اعمرني',
+      fr: "Conditions d'Utilisation | Hamza Amirni",
+    },
+    description: {
+      en: 'Terms of use for hamzaamirni.netlify.app.',
+      ar: 'شروط الاستخدام لموقع حمزة اعمرني.',
+      fr: "Conditions d'utilisation de hamzaamirni.netlify.app.",
+    },
+  },
+  disclaimer: {
+    title: {
+      en: 'Disclaimer | Hamza Amirni',
+      ar: 'إخلاء المسؤولية | حمزة اعمرني',
+      fr: 'Clause de Non-Responsabilité | Hamza Amirni',
+    },
+    description: {
+      en: 'Legal disclaimer for hamzaamirni.netlify.app.',
+      ar: 'إخلاء المسؤولية القانونية لموقع حمزة اعمرني.',
+      fr: 'Clause de non-responsabilité de hamzaamirni.netlify.app.',
+    },
+  },
+};
+
+const getInitialSection = (): string => {
+  const fromPath = pathToSection(window.location.pathname);
+  if (fromPath && fromPath !== 'home') return fromPath;
+  const hash = window.location.hash.replace('#', '');
+  if (sectionComponents[hash]) return hash;
+  return 'home';
+};
+
 const App: React.FC = () => {
-  const [activeSection, setActiveSection] = useState(() => {
-    const hash = window.location.hash.replace('#', '');
-    return sectionComponents[hash] ? hash : 'home';
-  });
+  const [activeSection, setActiveSection] = useState(getInitialSection);
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [showToTop, setShowToTop] = useState(false);
   const [isIntroFinished, setIntroFinished] = useState(sessionStorage.getItem('introShown') === 'true');
-  const [showIntro, setShowIntro] = useState(!isIntroFinished);
+  const [showIntro, setShowIntro] = useState(() => {
+    if (isIntroFinished) return false;
+    return !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  });
 
   const mainContentRef = React.useRef<HTMLDivElement>(null);
   const { language } = useLanguage();
@@ -87,18 +295,55 @@ const App: React.FC = () => {
   };
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (sectionComponents[hash]) {
-        setActiveSection(hash);
-      } else if (!hash) {
-        setActiveSection('home');
-      }
+    const syncFromLocation = () => {
+      const next = getInitialSection();
+      setActiveSection(next);
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
+
+  // Update document title, meta description, canonical, and OG URL for SEO
+  useEffect(() => {
+    const langKey = language === 'ar' || language === 'fr' ? language : 'en';
+    const meta = sectionMeta[activeSection] || sectionMeta.home;
+    const title = meta.title[langKey] || meta.title.en;
+    const description = meta.description[langKey] || meta.description.en;
+    const canonicalUrl = `${BASE_URL}${sectionToPath(activeSection)}`;
+
+    document.title = title;
+
+    const setMetaTag = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
+
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
+  }, [activeSection, language]);
 
   useEffect(() => {
     if (window.innerWidth >= 1024) {
@@ -140,8 +385,12 @@ const App: React.FC = () => {
   };
 
   const handleSetSection = (section: string) => {
-    setActiveSection(section);
-    window.location.hash = section;
+    const targetSection = sectionComponents[section] ? section : 'home';
+    setActiveSection(targetSection);
+    const nextPath = sectionToPath(targetSection);
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState({ section: targetSection }, '', nextPath);
+    }
     if (window.innerWidth < 1024) {
       setSidebarOpen(false);
     }

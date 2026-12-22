@@ -176,7 +176,6 @@ export const AmirniAI: React.FC = () => {
       window.open(action.url, '_blank', 'noopener,noreferrer');
     } else if (action.section) {
       setActiveSection(action.section);
-      window.location.hash = `#${action.section}`;
       // On small screens, close the chat so the user sees the page
       if (window.innerWidth < 768) {
         setIsOpen(false);
@@ -388,7 +387,6 @@ export const AmirniAI: React.FC = () => {
                 e.stopPropagation();
                 if (isInternal) {
                   setActiveSection(targetSection);
-                  window.location.hash = `#${targetSection}`;
                 } else {
                   window.open(url, '_blank', 'noopener,noreferrer');
                 }

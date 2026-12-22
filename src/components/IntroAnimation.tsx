@@ -13,7 +13,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onAnimationComplete }) 
   useEffect(() => {
     const timer = setTimeout(() => {
       onAnimationComplete();
-    }, 4000); // Total duration of the intro animation: 4 seconds
+    }, 1500); // Snappy intro for faster LCP and better UX
 
     return () => clearTimeout(timer);
   }, [onAnimationComplete]);
@@ -30,8 +30,8 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onAnimationComplete }) 
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.5,
+        staggerChildren: 0.15,
+        delayChildren: 0.1,
       }
     }
   };
@@ -51,7 +51,7 @@ const IntroAnimation: React.FC<IntroAnimationProps> = ({ onAnimationComplete }) 
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 0.8, ease: 'easeOut', delay: 1.8 }
+      transition: { duration: 0.5, ease: 'easeOut', delay: 0.45 }
     }
   };
 
